@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment and Registration</title>
+
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    .login-card {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    select,
+    input {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217,119,6,0.15);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    .message {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .message.error {
+      display: block;
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .message.success {
+      display: block;
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .dept-title {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .small-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .date-select-wrap {
+      min-width: 220px;
+    }
+
+    .summary-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      color: #7c2d12;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-top: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th {
+      background: #fff7ed;
+      color: #7c2d12;
+      font-size: 13px;
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .name-cell {
+      width: 32%;
+      font-weight: 700;
+    }
+
+    .assignment-input {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+    }
+
+    .check-cell {
+      width: 120px;
+      text-align: center;
+    }
+
+    .check-cell input {
+      width: 22px;
+      height: 22px;
+      min-height: auto;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .loading {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        padding: 16px;
+      }
+
+      .header h1 {
+        font-size: 26px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .top-bar {
+        display: block;
+      }
+
+      .date-select-wrap {
+        margin-top: 16px;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      table {
+        min-width: 620px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="header">
+      <h1 id="mainTitle">Assignment</h1>
+      <p id="subtitle">Sewa assignment update system</p>
+    </div>
+
+    <div class="mode-tabs">
+      <button id="assignmentTab" class="tab-btn active" onclick="setMode('assignment')">Assignment</button>
+      <button id="registrationTab" class="tab-btn" onclick="setMode('registration')">Registration</button>
+    </div>
+
+    <div id="loginScreen" class="card login-card">
+      <div class="field">
+        <label for="departmentSelect">Department</label>
+        <select id="departmentSelect">
+          <option value="">Loading departments...</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="passwordInput">Password</label>
+        <input id="passwordInput" type="password" placeholder="Enter password">
+      </div>
+
+      <button class="btn-primary" onclick="handleLogin()">Log In</button>
+
+      <div id="loginMessage" class="message"></div>
+    </div>
+
+    <div id="workScreen" class="card hidden">
+      <div class="top-bar">
+        <div>
+          <h2 id="departmentTitle" class="dept-title"></h2>
+          <div id="screenNote" class="small-note"></div>
+          <div id="summaryBox" class="summary-box hidden"></div>
+        </div>
+
+        <div class="date-select-wrap">
+          <label for="dateSelect">Date</label>
+          <select id="dateSelect" onchange="loadSelectedDate()"></select>
+        </div>
+      </div>
+
+      <div id="workMessage" class="message"></div>
+
+      <div class="table-wrap">
+        <table id="workTable">
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-danger" onclick="returnToLogin()">Cancel</button>
+        <button id="saveButton" class="btn-primary" onclick="handleSave()">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwoNklgxu_N6XqNtMz76oYV3L4fCNJ_gzEbgpxa_FgrC2jo8KCtWnYk2gZKHCPAbMSKHA/exec';
+
+    let currentMode = 'assignment';
+
+    let currentSession = {
+      department: '',
+      sheetName: '',
+      dates: [],
+      selectedColumnNumber: null,
+      rows: []
+    };
+
+    document.addEventListener('DOMContentLoaded', loadDepartments);
+
+    function apiCall(params) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'jsonpCallback_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+
+        params.callback = callbackName;
+
+        const query = Object.keys(params)
+          .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(params[key]))
+          .join('&');
+
+        const script = document.createElement('script');
+
+        window[callbackName] = function(data) {
+          delete window[callbackName];
+          document.body.removeChild(script);
+          resolve(data);
+        };
+
+        script.onerror = function() {
+          delete window[callbackName];
+          document.body.removeChild(script);
+          reject(new Error('Could not connect to backend.'));
+        };
+
+        script.src = API_URL + '?' + query;
+        document.body.appendChild(script);
+      });
+    }
+
+    function setLoading(isLoading) {
+      document.body.classList.toggle('loading', isLoading);
+    }
+
+    function showMessage(elementId, text, type) {
+      const el = document.getElementById(elementId);
+      el.textContent = text;
+      el.className = 'message ' + type;
+    }
+
+    function clearMessage(elementId) {
+      const el = document.getElementById(elementId);
+      el.textContent = '';
+      el.className = 'message';
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+
+      document.getElementById('assignmentTab').classList.toggle('active', mode === 'assignment');
+      document.getElementById('registrationTab').classList.toggle('active', mode === 'registration');
+
+      document.getElementById('mainTitle').textContent = mode === 'assignment' ? 'Assignment' : 'Registration';
+      document.getElementById('subtitle').textContent =
+        mode === 'assignment'
+          ? 'Sewa assignment update system'
+          : 'Register sewadars who are present';
+
+      returnToLogin(false);
+    }
+
+    async function loadDepartments() {
+      setLoading(true);
+      clearMessage('loginMessage');
+
+      try {
+        const response = await apiCall({
+          action: 'getDepartments'
+        });
+
+        if (!response.success) {
+          showMessage('loginMessage', response.message || 'Could not load departments.', 'error');
+          return;
+        }
+
+        const select = document.getElementById('departmentSelect');
+        select.innerHTML = '<option value="">Select department</option>';
+
+        response.departments.forEach(item => {
+          const option = document.createElement('option');
+          option.value = item.department;
+          option.textContent = item.department;
+          select.appendChild(option);
+        });
+
+      } catch (err) {
+        showMessage('loginMessage', err.message, 'error');
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function handleLogin() {
+      clearMessage('loginMessage');
+
+      const department = document.getElementById('departmentSelect').value;
+      const password = document.getElementById('passwordInput').value;
+
+      if (!department) {
+        showMessage('loginMessage', 'Please select a department.', 'error');
+        return;
+      }
+
+      if (!password) {
+        showMessage('loginMessage', 'Please enter password.', 'error');
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const response = await apiCall({
+          action: 'login',
+          department: department,
+          password: password
+        });
+
+        if (!response.success) {
+          showMessage('loginMessage', response.message || 'Login failed.', 'error');
+          return;
+        }
+
+        currentSession.department = response.department;
+        currentSession.sheetName = response.sheetName;
+        currentSession.dates = response.dates;
+
+        openWorkScreen();
+
+      } catch (err) {
+        showMessage('loginMessage', err.message, 'error');
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function openWorkScreen() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('workScreen').classList.remove('hidden');
+
+      document.getElementById('departmentTitle').textContent = currentSession.department;
+
+      document.getElementById('screenNote').textContent =
+        currentMode === 'assignment'
+          ? 'Select a date and update assignments for each sewadar.'
+          : 'Only sewadars with assignments for the selected date are shown.';
+
+      document.getElementById('saveButton').textContent =
+        currentMode === 'assignment'
+          ? 'Update'
+          : 'Update Registration';
+
+      const dateSelect = document.getElementById('dateSelect');
+      dateSelect.innerHTML = '';
+
+      currentSession.dates.forEach(date => {
+        const option = document.createElement('option');
+        option.value = date.columnNumber;
+        option.textContent = date.label;
+        dateSelect.appendChild(option);
+      });
+
+      if (currentSession.dates.length > 0) {
+        currentSession.selectedColumnNumber = Number(dateSelect.value);
+        loadSelectedDate();
+      } else {
+        showMessage('workMessage', 'No dates found in D2:G2.', 'error');
+      }
+    }
+
+    async function loadSelectedDate() {
+      clearMessage('workMessage');
+
+      const dateSelect = document.getElementById('dateSelect');
+      const columnNumber = Number(dateSelect.value);
+
+      currentSession.selectedColumnNumber = columnNumber;
+
+      if (!columnNumber) {
+        showMessage('workMessage', 'Please select a date.', 'error');
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const response = await apiCall({
+          action: currentMode === 'assignment' ? 'getAssignments' : 'getRegistration',
+          sheetName: currentSession.sheetName,
+          columnNumber: columnNumber
+        });
+
+        if (!response.success) {
+          showMessage('workMessage', response.message || 'Could not load list.', 'error');
+          return;
+        }
+
+        currentSession.rows = response.rows || [];
+
+        if (currentMode === 'assignment') {
+          renderAssignmentRows(currentSession.rows);
+        } else {
+          renderRegistrationRows(currentSession.rows);
+          updateSummary();
+        }
+
+      } catch (err) {
+        showMessage('workMessage', err.message, 'error');
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderAssignmentRows(rows) {
+      document.getElementById('summaryBox').classList.add('hidden');
+
+      document.getElementById('tableHead').innerHTML = `
+        <tr>
+          <th>Sewadar Name</th>
+          <th>Assignment</th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="2">No sewadar names found.</td></tr>';
+        return;
+      }
+
+      rows.forEach(row => {
+        const tr = document.createElement('tr');
+
+        const nameTd = document.createElement('td');
+        nameTd.className = 'name-cell';
+        nameTd.textContent = row.name;
+
+        const assignmentTd = document.createElement('td');
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = row.assignment || '';
+        input.dataset.rowNumber = row.rowNumber;
+        input.className = 'assignment-input';
+        input.placeholder = 'Enter assignment';
+
+        assignmentTd.appendChild(input);
+
+        tr.appendChild(nameTd);
+        tr.appendChild(assignmentTd);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderRegistrationRows(rows) {
+      document.getElementById('tableHead').innerHTML = `
+        <tr>
+          <th class="check-cell">Registered</th>
+          <th>Name</th>
+          <th>Assignment</th>
+        </tr>
+      `;
+
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="3">No assigned sewadars found for this date.</td></tr>';
+        document.getElementById('summaryBox').classList.add('hidden');
+        return;
+      }
+
+      rows.forEach((row, index) => {
+        const tr = document.createElement('tr');
+
+        const checkTd = document.createElement('td');
+        checkTd.className = 'check-cell';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = row.registered === true;
+        checkbox.dataset.index = index;
+        checkbox.onchange = updateSummary;
+
+        checkTd.appendChild(checkbox);
+
+        const nameTd = document.createElement('td');
+        nameTd.className = 'name-cell';
+        nameTd.textContent = row.name;
+
+        const assignmentTd = document.createElement('td');
+        assignmentTd.textContent = row.assignment;
+
+        tr.appendChild(checkTd);
+        tr.appendChild(nameTd);
+        tr.appendChild(assignmentTd);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateSummary() {
+      const summaryBox = document.getElementById('summaryBox');
+      const checkboxes = document.querySelectorAll('#tableBody input[type="checkbox"]');
+
+      if (!checkboxes.length) {
+        summaryBox.classList.add('hidden');
+        return;
+      }
+
+      const total = checkboxes.length;
+      const registered = Array.from(checkboxes).filter(cb => cb.checked).length;
+
+      summaryBox.textContent = registered + ' of ' + total + ' registered';
+      summaryBox.classList.remove('hidden');
+    }
+
+    async function handleSave() {
+      if (currentMode === 'assignment') {
+        await saveAssignments();
+      } else {
+        await saveRegistration();
+      }
+    }
+
+    async function saveAssignments() {
+      clearMessage('workMessage');
+
+      const inputs = document.querySelectorAll('#tableBody input.assignment-input');
+
+      const assignments = Array.from(inputs).map(input => ({
+        rowNumber: Number(input.dataset.rowNumber),
+        assignment: input.value
+      }));
+
+      setLoading(true);
+
+      try {
+        const response = await apiCall({
+          action: 'saveAssignments',
+          sheetName: currentSession.sheetName,
+          columnNumber: currentSession.selectedColumnNumber,
+          assignments: JSON.stringify(assignments)
+        });
+
+        if (!response.success) {
+          showMessage('workMessage', response.message || 'Update failed.', 'error');
+          return;
+        }
+
+        showMessage('workMessage', 'Assignment is updated.', 'success');
+
+        setTimeout(() => {
+          returnToLogin();
+        }, 1200);
+
+      } catch (err) {
+        showMessage('workMessage', err.message, 'error');
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function saveRegistration() {
+      clearMessage('workMessage');
+
+      const checkboxes = document.querySelectorAll('#tableBody input[type="checkbox"]');
+
+      const registrations = Array.from(checkboxes).map(checkbox => {
+        const index = Number(checkbox.dataset.index);
+        const row = currentSession.rows[index];
+
+        return {
+          rowNumber: row.rowNumber,
+          registered: checkbox.checked
+        };
+      });
+
+      setLoading(true);
+
+      try {
+        const response = await apiCall({
+          action: 'saveRegistration',
+          sheetName: currentSession.sheetName,
+          registrations: JSON.stringify(registrations)
+        });
+
+        if (!response.success) {
+          showMessage('workMessage', response.message || 'Registration update failed.', 'error');
+          return;
+        }
+
+        showMessage('workMessage', 'Registration is updated.', 'success');
+
+        setTimeout(() => {
+          returnToLogin();
+        }, 1200);
+
+      } catch (err) {
+        showMessage('workMessage', err.message, 'error');
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function returnToLogin(clearPassword = true) {
+      currentSession = {
+        department: '',
+        sheetName: '',
+        dates: [],
+        selectedColumnNumber: null,
+        rows: []
+      };
+
+      if (clearPassword) {
+        document.getElementById('passwordInput').value = '';
+        document.getElementById('departmentSelect').value = '';
+      }
+
+      clearMessage('loginMessage');
+      clearMessage('workMessage');
+
+      document.getElementById('summaryBox').classList.add('hidden');
+      document.getElementById('workScreen').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
