@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Dashboard</title>
+
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --primary: #d97706;
+      --primary-dark: #b45309;
+      --border: #e5e7eb;
+      --success: #15803d;
+      --danger: #dc2626;
+      --soft-orange: #fff7ed;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 34px;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .date-box {
+      min-width: 240px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(217,119,6,0.15);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--soft-orange);
+      border: 1px solid #fed7aa;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      color: #7c2d12;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th {
+      background: var(--soft-orange);
+      color: #7c2d12;
+      font-size: 13px;
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: #fffbeb;
+    }
+
+    .dept-name {
+      font-weight: 800;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill-success {
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .pill-muted {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #f3f4f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .message {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .message.error {
+      display: block;
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .message.success {
+      display: block;
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .loading {
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal {
+      width: min(900px, 100%);
+      max-height: 86vh;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .modal-subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+    }
+
+    .close-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .detail-table {
+      min-width: 640px;
+    }
+
+    .registered-yes {
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .registered-no {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    @media (max-width: 700px) {
+      .app {
+        padding: 16px;
+      }
+
+      .header h1 {
+        font-size: 28px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .top-controls {
+        display: block;
+      }
+
+      .tabs {
+        margin-top: 16px;
+      }
+
+      table {
+        min-width: 680px;
+      }
+
+      .modal-header {
+        display: block;
+      }
+
+      .close-btn {
+        width: 100%;
+        margin-top: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Assignment Dashboard</h1>
+      <p>Overview of sewa assignments and registration by department</p>
+    </div>
+
+    <div class="card">
+      <div class="top-controls">
+        <div class="date-box">
+          <label for="dateSelect">Select Date</label>
+          <select id="dateSelect" onchange="loadDashboard()">
+            <option value="">Loading dates...</option>
+          </select>
+        </div>
+
+        <div class="tabs">
+          <button id="assignedTab" class="tab-btn active" onclick="setTab('assigned')">Assigned</button>
+          <button id="registeredTab" class="tab-btn" onclick="setTab('registered')">Registered</button>
+        </div>
+      </div>
+
+      <div id="message" class="message"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Departments</div>
+          <div id="totalDepartments" class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Total Assigned</div>
+          <div id="totalAssigned" class="stat-value">0</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Total Registered</div>
+          <div id="totalRegistered" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="dashboardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <div id="modalSubtitle" class="modal-subtitle"></div>
+        </div>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="table-wrap">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Assignment</th>
+                <th>Registered</th>
+              </tr>
+            </thead>
+            <tbody id="detailBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwoNklgxu_N6XqNtMz76oYV3L4fCNJ_gzEbgpxa_FgrC2jo8KCtWnYk2gZKHCPAbMSKHA/exec';
+
+    let currentTab = 'assigned';
+    let dashboardData = [];
+
+    document.addEventListener('DOMContentLoaded', loadDates);
+
+    function apiCall(params) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'jsonpCallback_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+
+        params.callback = callbackName;
+
+        const query = Object.keys(params)
+          .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(params[key]))
+          .join('&');
+
+        const script = document.createElement('script');
+
+        window[callbackName] = function(data) {
+          delete window[callbackName];
+          document.body.removeChild(script);
+          resolve(data);
+        };
+
+        script.onerror = function() {
+          delete window[callbackName];
+          document.body.removeChild(script);
+          reject(new Error('Could not connect to backend.'));
+        };
+
+        script.src = API_URL + '?' + query;
+        document.body.appendChild(script);
+      });
+    }
+
+    function setLoading(isLoading) {
+      document.body.classList.toggle('loading', isLoading);
+    }
+
+    function showMessage(text, type) {
+      const el = document.getElementById('message');
+      el.textContent = text;
+      el.className = 'message ' + type;
+    }
+
+    function clearMessage() {
+      const el = document.getElementById('message');
+      el.textContent = '';
+      el.className = 'message';
+    }
+
+    async function loadDates() {
+      setLoading(true);
+      clearMessage();
+
+      try {
+        const response = await apiCall({
+          action: 'getDashboardDates'
+        });
+
+        if (!response.success) {
+          showMessage(response.message || 'Could not load dates.', 'error');
+          return;
+        }
+
+        const dateSelect = document.getElementById('dateSelect');
+        dateSelect.innerHTML = '';
+
+        response.dates.forEach(date => {
+          const option = document.createElement('option');
+          option.value = date.columnNumber;
+          option.textContent = date.label;
+          dateSelect.appendChild(option);
+        });
+
+        if (response.dates.length > 0) {
+          await loadDashboard();
+        }
+
+      } catch (err) {
+        showMessage(err.message, 'error');
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function loadDashboard() {
+      setLoading(true);
+      clearMessage();
+
+      const columnNumber = Number(document.getElementById('dateSelect').value);
+
+      if (!columnNumber) {
+        showMessage('Please select a date.', 'error');
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const response = await apiCall({
+          action: 'getDashboard',
+          columnNumber: columnNumber
+        });
+
+        if (!response.success) {
+          showMessage(response.message || 'Could not load dashboard.', 'error');
+          return;
+        }
+
+        dashboardData = response.departments || [];
+
+        renderStats();
+        renderTable();
+
+      } catch (err) {
+        showMessage(err.message, 'error');
+
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+
+      document.getElementById('assignedTab').classList.toggle('active', tab === 'assigned');
+      document.getElementById('registeredTab').classList.toggle('active', tab === 'registered');
+
+      renderTable();
+    }
+
+    function renderStats() {
+      const totalDepartments = dashboardData.length;
+      const totalAssigned = dashboardData.reduce((sum, dept) => sum + dept.assignedCount, 0);
+      const totalRegistered = dashboardData.reduce((sum, dept) => sum + dept.registeredCount, 0);
+
+      document.getElementById('totalDepartments').textContent = totalDepartments;
+      document.getElementById('totalAssigned').textContent = totalAssigned;
+      document.getElementById('totalRegistered').textContent = totalRegistered;
+    }
+
+    function renderTable() {
+      const head = document.getElementById('tableHead');
+      const body = document.getElementById('dashboardBody');
+
+      body.innerHTML = '';
+
+      if (currentTab === 'assigned') {
+        head.innerHTML = `
+          <tr>
+            <th>Department</th>
+            <th>Assigned</th>
+            <th>Registered</th>
+            <th>Registration %</th>
+          </tr>
+        `;
+      } else {
+        head.innerHTML = `
+          <tr>
+            <th>Department</th>
+            <th>Registered</th>
+            <th>Assigned</th>
+            <th>Registration %</th>
+          </tr>
+        `;
+      }
+
+      if (!dashboardData.length) {
+        body.innerHTML = '<tr><td colspan="4">No department data found.</td></tr>';
+        return;
+      }
+
+      const sorted = [...dashboardData].sort((a, b) => {
+        if (currentTab === 'assigned') {
+          return b.assignedCount - a.assignedCount;
+        }
+
+        return b.registeredCount - a.registeredCount;
+      });
+
+      sorted.forEach((dept, index) => {
+        const percent = dept.assignedCount > 0
+          ? Math.round((dept.registeredCount / dept.assignedCount) * 100)
+          : 0;
+
+        const tr = document.createElement('tr');
+        tr.onclick = () => openDepartmentDetails(dept);
+
+        if (currentTab === 'assigned') {
+          tr.innerHTML = `
+            <td class="dept-name">${escapeHtml(dept.department)}</td>
+            <td><span class="pill pill-muted">${dept.assignedCount}</span></td>
+            <td><span class="pill pill-success">${dept.registeredCount}</span></td>
+            <td>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="progress-wrap">
+                  <div class="progress-bar" style="width:${percent}%;"></div>
+                </div>
+                <strong>${percent}%</strong>
+              </div>
+            </td>
+          `;
+        } else {
+          tr.innerHTML = `
+            <td class="dept-name">${escapeHtml(dept.department)}</td>
+            <td><span class="pill pill-success">${dept.registeredCount}</span></td>
+            <td><span class="pill pill-muted">${dept.assignedCount}</span></td>
+            <td>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div class="progress-wrap">
+                  <div class="progress-bar" style="width:${percent}%;"></div>
+                </div>
+                <strong>${percent}%</strong>
+              </div>
+            </td>
+          `;
+        }
+
+        body.appendChild(tr);
+      });
+    }
+
+    function openDepartmentDetails(dept) {
+      const dateLabel = document.getElementById('dateSelect').selectedOptions[0].textContent;
+
+      document.getElementById('modalTitle').textContent = dept.department;
+      document.getElementById('modalSubtitle').textContent =
+        dateLabel + ' • ' + dept.assignedCount + ' assigned • ' + dept.registeredCount + ' registered';
+
+      const detailBody = document.getElementById('detailBody');
+      detailBody.innerHTML = '';
+
+      if (!dept.details.length) {
+        detailBody.innerHTML = '<tr><td colspan="3">No assigned sewadars for this date.</td></tr>';
+      } else {
+        dept.details.forEach(item => {
+          const tr = document.createElement('tr');
+
+          tr.innerHTML = `
+            <td class="dept-name">${escapeHtml(item.name)}</td>
+            <td>${escapeHtml(item.assignment)}</td>
+            <td>
+              ${
+                item.registered
+                  ? '<span class="registered-yes">✓ Registered</span>'
+                  : '<span class="registered-no">Not registered</span>'
+              }
+            </td>
+          `;
+
+          detailBody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+
+    function closeModal(event) {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+  </script>
+</body>
+</html>
